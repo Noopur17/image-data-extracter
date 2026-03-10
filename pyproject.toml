@@ -45,10 +45,11 @@ dev = [
 imeta = "image_data_extractor.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/<your-username>/<your-repo>"
-Repository = "https://github.com/<your-username>/<your-repo>"
-Issues = "https://github.com/<your-username>/<your-repo>/issues"
-Documentation = "https://github.com/<your-username>/<your-repo>#readme"
+Homepage = "https://github.com/Noopur17/image-data-extracter"
+Repository = "https://github.com/Noopur17/image-data-extracter"
+Issues = "https://github.com/Noopur17/image-data-extracter/issues"
+Documentation = "https://github.com/Noopur17/image-data-extracter#readme"
+
 
 [tool.setuptools]
 package-dir = { "" = "src" }
