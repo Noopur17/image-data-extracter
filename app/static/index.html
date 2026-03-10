@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Metadata Extractor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="grain"></div>
+    </div>
+
+    <main class="wrap" id="app">
+      <header class="top">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <h1>Image Metadata Extractor</h1>
+            <p class="sub">
+              Upload an image and get JSON metadata. Runs locally on FastAPI.
+            </p>
+          </div>
+        </div>
+        <div class="meta">
+          <a class="link" href="/docs" target="_blank" rel="noreferrer">API docs</a>
+          <span class="dot" aria-hidden="true"></span>
+          <a class="link" href="/health" target="_blank" rel="noreferrer">health</a>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <div
+            class="drop"
+            id="drop"
+            role="button"
+            tabindex="0"
+            aria-label="Upload image"
+          >
+            <input id="file" type="file" accept="image/*" />
+            <div class="drop-inner">
+              <div class="drop-title">Drop an image here</div>
+              <div class="drop-hint">or click to choose a file</div>
+              <div class="drop-note">
+                Supported by Pillow. Best results for JPEG/PNG/WebP/TIFF.
+              </div>
+            </div>
+            <div class="drop-side">
+              <div class="preview" id="previewWrap">
+                <img id="preview" alt="Preview" />
+                <div class="preview-fallback" id="previewFallback">
+                  No preview
+                </div>
+              </div>
+              <div class="facts" id="facts">
+                <div class="fact">
+                  <div class="k">Name</div>
+                  <div class="v" id="factName">-</div>
+                </div>
+                <div class="fact">
+                  <div class="k">Size</div>
+                  <div class="v" id="factSize">-</div>
+                </div>
+                <div class="fact">
+                  <div class="k">Type</div>
+                  <div class="v" id="factType">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <label class="toggle">
+              <input id="includeExif" type="checkbox" checked />
+              <span>Include EXIF</span>
+            </label>
+            <label class="toggle">
+              <input id="includeIcc" type="checkbox" />
+              <span>Include ICC profile</span>
+            </label>
+            <label class="toggle">
+              <input id="computeHashes" type="checkbox" checked />
+              <span>Compute hashes</span>
+            </label>
+            <label class="toggle">
+              <input id="serverPretty" type="checkbox" />
+              <span>Server pretty JSON</span>
+            </label>
+            <div class="spacer"></div>
+            <button class="btn" id="runBtn" type="button" disabled>
+              Extract metadata
+            </button>
+          </div>
+
+          <div class="status" id="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Result</div>
+              <div class="title">Metadata JSON</div>
+            </div>
+            <div class="actions">
+              <button class="btn ghost" id="copyBtn" type="button" disabled>
+                Copy
+              </button>
+              <button class="btn ghost" id="downloadBtn" type="button" disabled>
+                Download
+              </button>
+            </div>
+          </div>
+          <pre class="code" id="out" tabindex="0">{}</pre>
+
+          <div class="card-foot">
+            <div class="hint">
+              Tip: try toggling EXIF/ICC/hashes to see response shape change.
+            </div>
+            <div class="hint mono" id="curlHint"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
