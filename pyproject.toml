@@ -3,13 +3,13 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "image-data-extractor"
+name = "nb-image-data-extractor"
 version = "0.1.0"
 description = "Extract metadata from images (library + optional upload API)."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
-authors = [{name = "Noopur"}]
+license = { text = "MIT" }
+authors = [{ name = "Noopur" }]
 keywords = ["image", "metadata", "exif", "pillow", "fastapi"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -45,11 +45,13 @@ dev = [
 imeta = "image_data_extractor.cli:main"
 
 [project.urls]
-Documentation = "http://127.0.0.1:8000/docs"
+Homepage = "https://github.com/<your-username>/<your-repo>"
+Repository = "https://github.com/<your-username>/<your-repo>"
+Issues = "https://github.com/<your-username>/<your-repo>/issues"
+Documentation = "https://github.com/<your-username>/<your-repo>#readme"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
